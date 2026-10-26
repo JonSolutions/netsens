@@ -1,0 +1,47 @@
+schema_version = "1.4"
+
+artifacts = ["/app/netsens/report.py"]
+
+[task]
+name = "afterquery/degenerate-flow-sensitivity"
+description = "Fix a min-cost flow sensitivity report so it correctly handles degenerate networks that have many optimal flows and dual prices."
+authors = [{ name = "Yasharth Singh", email = "yasharthsingh1777@gmail.com" }]
+keywords = ["min-cost flow", "sensitivity analysis", "network optimization", "degeneracy", "optimal flow range"]
+
+[metadata]
+author_name = "Yasharth Singh"
+author_email = "yasharthsingh1777@gmail.com"
+author_organization = "Independent Researcher"
+author_profile = ""
+research_advisor = ""
+referred_by = ""
+conflicts_of_interest = "None"
+domain = "mathematical-sciences"
+field = "operations-research"
+subfield = "Network flows and combinatorial optimization"
+category = "Science"
+subcategory = "Operations Research & Optimization"
+tags = ["min-cost flow", "sensitivity analysis", "network optimization", "degeneracy", "optimal flow range"]
+expert_time_estimate_hours = 4
+relevant_experience = "Implementing exact network-flow solvers and their sensitivity machinery (complementary slackness, residual graph analysis, parametric cost ranges) for capacity-planning and routing applications where the network has ties in the cost structure and many equally-optimal routings."
+difficulty_explanation = "The task is hard because the correct report has to reason about the entire set of optimal flows, not just one. With integer data and tied arc costs a network almost always has many optimal flows and many valid dual prices. The textbook sensitivity report, built from whichever optimal solution a solver happens to return, is wrong: it reports flow ranges on arcs that other optimal plans leave unsaturated, cost ranges of the wrong width, and finite numbers where the true answer is 'the network becomes infeasible for any small perturbation'. Getting this right without re-solving from scratch for every perturbation requires understanding the structure of the face of optimal flows (feasibility is complementary to one optimal dual, so all optimal flows differ by circulations in the zero-reduced-cost residual subgraph) and then translating each sensitivity quantity into an auxiliary max-flow or min-cost flow on that subgraph. The corridor field is the sharpest difficulty spike: two arcs can each individually achieve a high flow in some optimal plan but share the same spare capacity elsewhere in the network, so no single optimal plan gives both of them that high flow at once. Getting the corridor range right requires recognising that the per-arc rerouting machinery extends naturally to a group payoff function, rather than just summing individual arc ranges. That composition step has no textbook name to recall and must be derived from the underlying LP-face geometry. Data is synthetic and seeded."
+solution_explanation = "Solve once for one optimal flow x and one set of optimal node potentials. Reduced costs are c + pot[tail] - pot[head]; by complementary slackness these are >= 0 for empty arcs and <= 0 for saturated ones. Build the zero-reduced-cost residual subgraph. Each arc's flow range is its current flow minus or plus the max-flow of rerouting through that subgraph (excluding the arc itself). One-sided capacity rates and query rates come from the tangent LP: a min-cost flow that allows flow to move freely on unconstrained arcs and only away from their bound on constrained ones. Cost ranges come from Dijkstra in the residual from the extremized optimal flows (y_min for the upper breakpoint, y_max for the lower). Corridor ranges come from one more min-cost flow on the zero-reduced-cost residual graph, scoring +/-1 per unit pushed through any group member's own residual edges."
+verification_explanation = "The verifier runs offline in a separate container. It copies only /app/netsens/report.py out of the agent's environment, installs it next to pristine copies of the provided solver and CLI, then calls it as an unprivileged user (nobody, uid 65534) under a 15-second CPU limit per network and compares every output field exactly against sealed expected reports. Ground truth was produced independently: an oracle using its own cycle-cancelling solver over exact fractions (authoring/oracle.py) for small and cluster networks, and an exact perturb-and-re-solve baseline (authoring/brute_fast.py) for larger ones. Both independent checks compute corridor ranges by lexicographic re-solve, sharing no code with the reference's residual-graph shortcut. The ablation N1_corridor_naive confirms the naive sum is wrong only on the 9 of 109 corridors where member arcs genuinely share capacity, and right on the control case where they do not."
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 14400.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+network_mode = "public"

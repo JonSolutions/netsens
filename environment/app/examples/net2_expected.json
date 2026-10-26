@@ -1,0 +1,240 @@
+{
+ "arcs": [
+  {
+   "cost_high": 765,
+   "cost_low": 177,
+   "flow_max": 2,
+   "flow_min": 2,
+   "id": "a0",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": 247,
+   "cost_low": -502,
+   "flow_max": 1,
+   "flow_min": 1,
+   "id": "a1",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": null,
+   "cost_low": 10,
+   "flow_max": 0,
+   "flow_min": 0,
+   "id": "a2",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": null,
+   "cost_low": -36,
+   "flow_max": 0,
+   "flow_min": 0,
+   "id": "a3",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": 530,
+   "cost_low": -149,
+   "flow_max": 1,
+   "flow_min": 1,
+   "id": "a4",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": null,
+   "cost_low": -230,
+   "flow_max": 0,
+   "flow_min": 0,
+   "id": "a5",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": 591,
+   "cost_low": -39,
+   "flow_max": 3,
+   "flow_min": 3,
+   "id": "a6",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": 431,
+   "cost_low": 53,
+   "flow_max": 1,
+   "flow_min": 1,
+   "id": "a7",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": 123,
+   "cost_low": null,
+   "flow_max": 3,
+   "flow_min": 3,
+   "id": "a8",
+   "lower": 70,
+   "raise": -70
+  },
+  {
+   "cost_high": null,
+   "cost_low": -220,
+   "flow_max": 0,
+   "flow_min": 0,
+   "id": "a9",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": null,
+   "cost_low": -220,
+   "flow_max": 0,
+   "flow_min": 0,
+   "id": "a10",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": 291,
+   "cost_low": null,
+   "flow_max": 2,
+   "flow_min": 2,
+   "id": "a11",
+   "lower": 114,
+   "raise": -114
+  },
+  {
+   "cost_high": null,
+   "cost_low": 230,
+   "flow_max": 0,
+   "flow_min": 0,
+   "id": "a12",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": null,
+   "cost_low": -230,
+   "flow_max": 0,
+   "flow_min": 0,
+   "id": "a13",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": null,
+   "cost_low": 414,
+   "flow_max": 0,
+   "flow_min": 0,
+   "id": "a14",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": null,
+   "cost_low": -414,
+   "flow_max": 0,
+   "flow_min": 0,
+   "id": "a15",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": null,
+   "cost_low": -255,
+   "flow_max": 0,
+   "flow_min": 0,
+   "id": "a16",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": null,
+   "cost_low": 255,
+   "flow_max": 0,
+   "flow_min": 0,
+   "id": "a17",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": null,
+   "cost_low": -379,
+   "flow_max": 0,
+   "flow_min": 0,
+   "id": "a18",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": null,
+   "cost_low": 379,
+   "flow_max": 0,
+   "flow_min": 0,
+   "id": "a19",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": null,
+   "cost_low": 343,
+   "flow_max": 0,
+   "flow_min": 0,
+   "id": "a20",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": null,
+   "cost_low": -343,
+   "flow_max": 0,
+   "flow_min": 0,
+   "id": "a21",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": null,
+   "cost_low": -353,
+   "flow_max": 0,
+   "flow_min": 0,
+   "id": "a22",
+   "lower": 0,
+   "raise": 0
+  },
+  {
+   "cost_high": null,
+   "cost_low": 353,
+   "flow_max": 0,
+   "flow_min": 0,
+   "id": "a23",
+   "lower": 0,
+   "raise": 0
+  }
+ ],
+ "corridors": [],
+ "cost": 2047,
+ "queries": [
+  {
+   "id": "q0",
+   "rate": -343
+  },
+  {
+   "id": "q1",
+   "rate": 159
+  },
+  {
+   "id": "q2",
+   "rate": 414
+  },
+  {
+   "id": "q3",
+   "rate": -10
+  }
+ ]
+}
